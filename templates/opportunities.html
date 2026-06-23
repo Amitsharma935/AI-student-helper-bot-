@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Opportunities</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-5">
+
+    <h1 class="text-center mb-4">
+    🚀 Real-Time Career Opportunities
+</h1>
+
+<p class="text-center">
+    Jobs fetched automatically from online sources
+</p>
+
+    <div class="text-center mb-4">
+        <a href="/dashboard" class="btn btn-primary">
+            Dashboard
+        </a>
+
+        <a href="/fetch_jobs" class="btn btn-success">
+            Fetch Latest Jobs
+        </a>
+    </div>
+
+    <div class="row">
+
+        {% for job in opportunities %}
+
+        <div class="col-md-6">
+
+            <div class="card shadow mb-4">
+
+                <div class="card-body">
+
+                    <h4>{{ job[1] }}</h4>
+
+                    <p>
+                        <strong>Type:</strong>
+                        {{ job[2] }}
+                    </p>
+
+                    <p>
+                        <strong>Skills:</strong>
+                        {{ job[3] }}
+                    </p>
+
+                    {% if job[4] %}
+                    <a href="{{ job[4] }}"
+                       target="_blank"
+                       class="btn btn-warning">
+                       Apply
+                    </a>
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>
